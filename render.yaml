@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: krishna-footwear-api
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_NAME
+        value: Krishna Admin
+      - key: ADMIN_EMAIL
+        value: admin@krishnafootwear.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_URLS
+        sync: false

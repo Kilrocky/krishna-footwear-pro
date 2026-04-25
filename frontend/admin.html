@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Footwear Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="admin-body">
+  <main class="container admin-page">
+    <a href="/index.html" class="btn">Back to Store</a>
+    <h1>Krishna Footwear Admin</h1>
+
+    <section id="loginPanel" class="panel">
+      <h2>Admin Login</h2>
+      <form id="loginForm" class="inline-form">
+        <input name="email" type="email" placeholder="admin email" required />
+        <input name="password" type="password" placeholder="password" required />
+        <button type="submit" class="btn btn--primary">Login</button>
+      </form>
+      <p class="hint">Default login: <code>admin@krishnafootwear.com</code> / <code>admin123</code></p>
+      <p id="loginMessage" class="message"></p>
+    </section>
+
+    <section id="dashboard" class="admin-sections hidden">
+      <div class="panel stats" id="statsPanel"></div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Products</h2>
+          <button id="logoutBtn" class="btn">Logout</button>
+        </div>
+        <form id="productForm" class="product-form">
+          <input type="hidden" name="id" />
+          <input name="name" type="text" placeholder="Product name" required />
+          <input name="category" type="text" placeholder="Category" required />
+          <input name="price" type="number" min="1" placeholder="Price" required />
+          <input name="stock" type="number" min="0" placeholder="Stock" required />
+          <input name="sizes" type="text" placeholder="Sizes e.g. 6,7,8,9" required />
+          <input name="image" type="url" placeholder="Image URL" required />
+          <textarea name="description" rows="2" placeholder="Description" required></textarea>
+          <label class="checkbox"><input name="featured" type="checkbox" /> Featured</label>
+          <div class="row-actions">
+            <button type="submit" class="btn btn--primary">Save Product</button>
+            <button id="clearProductForm" type="button" class="btn">Clear</button>
+          </div>
+        </form>
+        <p id="productMessage" class="message"></p>
+        <div id="productsTable" class="table-wrap"></div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Orders</h2>
+          <button id="refreshOrdersBtn" class="btn">Refresh Orders</button>
+        </div>
+        <p id="orderMessage" class="message"></p>
+        <div id="ordersTable" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/admin.js" defer></script>
+</body>
+</html>

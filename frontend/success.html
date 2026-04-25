@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful - Krishna Footwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <main class="container success-page">
+    <section class="panel success-card">
+      <h1>Payment Successful</h1>
+      <p>Your order has been placed successfully with Krishna Footwear.</p>
+      <p><strong>Order ID:</strong> <span id="orderIdText">-</span></p>
+      <p><strong>Payment ID:</strong> <span id="paymentIdText">-</span></p>
+      <p><strong>Payment Method:</strong> <span id="paymentMethodText">-</span></p>
+      <p><strong>Order Status:</strong> <span id="statusText">-</span></p>
+      <p><strong>Total Amount:</strong> <span id="amountText">-</span></p>
+      <p id="paymentMethodNote" class="hint">Virtual payment confirmation is enabled for demo checkout.</p>
+      <div class="row-actions">
+        <a class="btn btn--primary" href="/index.html">Continue Shopping</a>
+        <a class="btn" href="/admin.html">Open Admin</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/success.js" defer></script>
+</body>
+</html>

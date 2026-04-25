@@ -1,0 +1,8 @@
+node_modules/
+backend/.env
+server-out.log
+server-err.log
+infinityfree-upload/
+infinityfree-upload.zip
+.DS_Store
+Thumbs.db

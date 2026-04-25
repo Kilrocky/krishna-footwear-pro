@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Footwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__topbar">
+      <div class="row-actions hero__actions">
+        <span id="userWelcome" class="tag">Guest</span>
+        <a class="btn btn--ghost" href="/admin.html">Admin Panel</a>
+      </div>
+    </div>
+    <div class="hero__content container">
+      <p class="tag">Trusted Since 1996</p>
+      <h1 class="hero__title">
+        <img class="hero__title-logo" src="/assets/logo.jpeg" alt="Krishna Footwear logo" />
+        <span>Krishna Footwear</span>
+      </h1>
+      <p class="subtitle">Premium footwear for workdays, weddings, playground runs, and weekend trails with secure accounts and virtual PayPal checkout.</p>
+    </div>
+  </header>
+
+  <main class="container storefront">
+    <section class="storefront__catalog">
+      <div class="section-head">
+        <h2>Shop Collection</h2>
+      </div>
+      <section class="panel panel--sub catalog-toolbar">
+        <label class="search-field" for="productSearch">
+          <span>Search Footwear</span>
+          <input
+            id="productSearch"
+            type="search"
+            placeholder="Search by name, category, audience, or style"
+            autocomplete="off"
+          />
+        </label>
+        <div class="catalog-toolbar__meta">
+          <p id="catalogSummary" class="hint">Browse the full Krishna collection.</p>
+          <div id="categoryFilters" class="category-filters" aria-label="Product categories"></div>
+        </div>
+      </section>
+      <div id="productsGrid" class="grid"></div>
+
+      <section class="panel orders-panel hidden" id="ordersPanel">
+        <div class="section-head">
+          <h2>My Orders</h2>
+        </div>
+        <div id="myOrders"></div>
+      </section>
+    </section>
+
+    <aside class="cart-panel storefront__sidebar">
+      <section class="panel panel--sub" id="authPanel">
+        <h2>Account</h2>
+
+        <div id="authGuest">
+          <div class="auth-tabs">
+            <button type="button" id="showLogin" class="btn btn--small">Login</button>
+            <button type="button" id="showSignup" class="btn btn--small">Sign Up</button>
+          </div>
+
+          <form id="loginForm" class="checkout-form">
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit" class="btn btn--primary">Login</button>
+          </form>
+
+          <form id="signupForm" class="checkout-form hidden">
+            <label>
+              Full Name
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" minlength="6" required />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" />
+            </label>
+            <label>
+              Address
+              <textarea name="address" rows="2"></textarea>
+            </label>
+            <button type="submit" class="btn btn--primary">Create Account</button>
+          </form>
+        </div>
+
+        <div id="authUser" class="hidden">
+          <p>Logged in as <strong id="accountName">-</strong></p>
+          <p class="hint" id="accountEmail">-</p>
+          <button type="button" id="logoutBtn" class="btn">Logout</button>
+        </div>
+
+        <p id="authMessage" class="message"></p>
+      </section>
+
+      <h2>Your Cart</h2>
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="totals">
+        <p><span>Subtotal</span><strong id="subtotalAmount">INR 0</strong></p>
+        <p><span>Shipping</span><strong id="shippingAmount">INR 0</strong></p>
+        <p class="total"><span>Total</span><strong id="totalAmount">INR 0</strong></p>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          Full Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Phone
+          <input type="tel" name="phone" required />
+        </label>
+        <label>
+          Address
+          <textarea name="address" rows="3" required></textarea>
+        </label>
+        <label>
+          Payment Method
+          <select id="paymentMethod" name="paymentMethod">
+            <option value="PayPal" selected>PayPal (Virtual)</option>
+            <option value="Demo Card">Demo Card</option>
+          </select>
+        </label>
+        <p id="paymentMethodHint" class="hint">PayPal runs in a virtual demo mode for safe testing.</p>
+        <button id="checkoutSubmitBtn" type="submit" class="btn btn--primary">Pay with PayPal</button>
+      </form>
+      <p class="hint">Virtual payments auto-confirm so you can test the full success flow.</p>
+      <p id="checkoutMessage" class="message"></p>
+    </aside>
+  </main>
+
+  <template id="productCardTemplate">
+    <article class="card">
+      <img class="card__image" alt="Product image" />
+      <div class="card__body">
+        <p class="card__meta"></p>
+        <h3 class="card__title"></h3>
+        <p class="card__desc"></p>
+        <div class="card__row">
+          <strong class="card__price"></strong>
+          <span class="card__stock"></span>
+        </div>
+        <div class="card__actions">
+          <select class="size-select"></select>
+          <button class="btn add-btn">Add</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
